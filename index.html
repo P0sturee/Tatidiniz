@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tati Diniz Confeitaria - Bolos artesanais, doces finos e salgados em São José dos Pinhais. Encomendas pelo WhatsApp." />
+  <meta name="keywords" content="confeitaria, bolos personalizados, doces finos, salgados, São José dos Pinhais, Tati Diniz" />
+  <meta property="og:title" content="Tati Diniz Confeitaria" />
+  <meta property="og:description" content="Doces momentos feitos com amor" />
+  <meta property="og:type" content="website" />
+  <title>Tati Diniz Confeitaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & TOKENS ─────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose:    #f4b8c1;
+      --rose-d:  #e8899a;
+      --blush:   #fde8ec;
+      --cream:   #fdf6ee;
+      --linen:   #f5ece0;
+      --gold:    #c9a96e;
+      --gold-l:  #e2c99b;
+      --choco:   #5c3d2e;
+      --choco-l: #8b5e45;
+      --white:   #ffffff;
+      --text:    #3d2b1f;
+      --muted:   #9e7b6a;
+      --ff-serif: 'Cormorant Garamond', Georgia, serif;
+      --ff-sans:  'Jost', sans-serif;
+      --radius:  20px;
+      --shadow:  0 8px 40px rgba(92,61,46,.10);
+      --shadow-sm: 0 4px 20px rgba(92,61,46,.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-sans);
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--linen); }
+    ::-webkit-scrollbar-thumb { background: var(--rose-d); border-radius: 99px; }
+
+    /* ── CANVAS DE CONFEITOS ────────────────────────────── */
+    #confetti-canvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 18px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, box-shadow .4s;
+    }
+    .nav.scrolled {
+      background: rgba(253,246,238,.95);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 24px rgba(92,61,46,.08);
+    }
+
+    .nav-logo {
+      font-family: var(--ff-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--choco);
+      letter-spacing: .5px;
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .nav-logo span {
+      font-size: .72rem;
+      font-family: var(--ff-sans);
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--choco);
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--rose-d);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--rose-d); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--rose-d);
+      color: #fff !important;
+      padding: 10px 22px !important;
+      border-radius: 99px !important;
+      transition: background .3s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--choco-l) !important; transform: scale(1.04) !important; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+      background: none; border: none;
+    }
+    .hamburger span {
+      width: 26px; height: 2px;
+      background: var(--choco);
+      transition: transform .3s, opacity .3s;
+      display: block;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(253,246,238,.97);
+      backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--ff-serif);
+      font-size: 2rem;
+      color: var(--choco);
+      font-weight: 400;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--rose-d); }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, #fde8ec 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, #f5ece0 0%, transparent 70%),
+        var(--cream);
+    }
+
+    .hero-left {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 120px 5% 80px 8%;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(244,184,193,.25);
+      border: 1px solid rgba(244,184,193,.5);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: .75rem; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--choco-l);
+      margin-bottom: 28px;
+      width: fit-content;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--choco);
+      margin-bottom: 10px;
+      animation: fadeUp .8s .15s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose-d);
+    }
+
+    .hero-sub {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 44px;
+      animation: fadeUp .8s .28s ease both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp .8s .42s ease both;
+    }
+
+    .btn-primary {
+      background: var(--choco);
+      color: #fff;
+      padding: 15px 32px;
+      border-radius: 99px;
+      font-size: .82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      box-shadow: 0 6px 24px rgba(92,61,46,.25);
+    }
+    .btn-primary:hover {
+      background: var(--choco-l);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(92,61,46,.3);
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      padding: 15px 32px;
+      border-radius: 99px;
+      font-size: .82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      transition: background .3s, transform .2s, box-shadow .3s;
+      box-shadow: 0 6px 24px rgba(37,211,102,.3);
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37,211,102,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--choco);
+      padding: 14px 30px;
+      border-radius: 99px;
+      font-size: .82rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+      border: 1.5px solid var(--rose-d);
+      transition: all .3s;
+    }
+    .btn-outline:hover {
+      background: var(--rose-d);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-stars {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 52px;
+      animation: fadeUp .8s .55s ease both;
+    }
+    .star-row { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+    .hero-stars p { font-size: .78rem; color: var(--muted); }
+    .hero-stars strong { color: var(--choco); }
+
+    /* hero right - imagem */
+    .hero-right {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 100px 5% 60px;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: min(480px, 90%);
+      animation: floatImg 6s ease-in-out infinite;
+    }
+    @keyframes floatImg {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+
+    .hero-img-wrap img {
+      border-radius: 55% 45% 50% 50% / 40% 40% 60% 60%;
+      box-shadow: 0 30px 80px rgba(92,61,46,.2);
+      aspect-ratio: 4/5;
+    }
+
+    .hero-pill {
+      position: absolute;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 10px;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-pill-1 { bottom: 18%; left: -10%; animation-delay: .6s; }
+    .hero-pill-2 { top: 22%; right: -8%; animation-delay: .75s; }
+    .hero-pill-icon { font-size: 1.5rem; }
+    .hero-pill-text { font-size: .75rem; line-height: 1.4; color: var(--text); }
+    .hero-pill-text strong { display: block; font-weight: 500; }
+
+    /* SVG deco */
+    .svg-deco {
+      position: absolute; pointer-events: none;
+    }
+
+    /* ── DIVIDER ──────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), transparent);
+      margin: 0 10%;
+    }
+
+    /* ── SECTION BASE ─────────────────────────────────── */
+    .section {
+      padding: 100px 5%;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--choco);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-title em { font-style: italic; color: var(--rose-d); }
+
+    .section-desc {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ── SOBRE ────────────────────────────────────────── */
+    .sobre {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .sobre-img {
+      position: relative;
+    }
+    .sobre-img img {
+      border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+      aspect-ratio: 1;
+      box-shadow: var(--shadow);
+    }
+    .sobre-img::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--blush), transparent);
+      z-index: -1;
+    }
+
+    .sobre-badge {
+      position: absolute;
+      bottom: -16px; right: -16px;
+      width: 110px; height: 110px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff;
+      font-family: var(--ff-serif);
+      box-shadow: 0 8px 30px rgba(201,169,110,.4);
+    }
+    .sobre-badge .num { font-size: 1.8rem; font-weight: 400; line-height: 1; }
+    .sobre-badge .txt { font-size: .6rem; text-align: center; letter-spacing: 1px; text-transform: uppercase; }
+
+    .sobre-text { display: flex; flex-direction: column; gap: 20px; }
+
+    .sobre-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 12px;
+    }
+    .sobre-feat {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid rgba(244,184,193,.3);
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .sobre-feat-icon { font-size: 1.4rem; }
+    .sobre-feat-txt { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+    .sobre-feat-txt strong { display: block; color: var(--choco); margin-bottom: 2px; }
+
+    /* ── CATÁLOGO ─────────────────────────────────────── */
+    .catalogo-bg {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--linen) 100%);
+    }
+
+    .catalogo-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .tabs {
+      display: flex; justify-content: center; gap: 8px;
+      flex-wrap: wrap;
+      margin: 32px 0 52px;
+    }
+    .tab-btn {
+      padding: 10px 26px;
+      border: 1.5px solid var(--linen);
+      background: var(--white);
+      border-radius: 99px;
+      font-size: .8rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all .3s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--choco);
+      color: #fff;
+      border-color: var(--choco);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .35s, box-shadow .35s;
+      display: none;
+    }
+    .cat-card.active { display: flex; flex-direction: column; }
+    .cat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+    .cat-card-img {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-card-img img {
+      height: 100%;
+      transition: transform .5s;
+    }
+    .cat-card:hover .cat-card-img img { transform: scale(1.06); }
+
+    .cat-card-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(255,255,255,.9);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: .7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--choco);
+    }
+
+    .cat-card-body {
+      padding: 22px 24px 24px;
+      display: flex; flex-direction: column;
+      flex: 1;
+    }
+    .cat-card-body h3 {
+      font-family: var(--ff-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--choco);
+      margin-bottom: 6px;
+    }
+    .cat-card-body p {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+    .btn-pedido {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--choco);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 99px;
+      font-size: .78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: background .3s, transform .2s;
+    }
+    .btn-pedido:hover { background: #25d366; transform: scale(1.03); }
+
+    /* ── GALERIA ──────────────────────────────────────── */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      border-radius: 18px;
+      position: relative;
+      cursor: pointer;
+    }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gal-item:nth-child(5) { grid-column: span 2; }
+
+    .gal-item img {
+      aspect-ratio: 1;
+      height: 100%;
+      transition: transform .5s;
+    }
+    .gal-item:nth-child(1) img,
+    .gal-item:nth-child(5) img { aspect-ratio: auto; height: 100%; }
+
+    .gal-item:hover img { transform: scale(1.08); }
+
+    .gal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(92,61,46,.65) 100%);
+      opacity: 0;
+      transition: opacity .4s;
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .gal-item:hover .gal-overlay { opacity: 1; }
+    .gal-overlay span {
+      color: #fff;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 1rem;
+    }
+
+    /* ── AVALIAÇÕES ───────────────────────────────────── */
+    .aval-bg {
+      background: var(--choco);
+      color: #fff;
+    }
+    .aval-bg .section-label { color: var(--gold-l); }
+    .aval-bg .section-title { color: #fff; }
+    .aval-bg .section-title em { color: var(--rose); }
+    .aval-bg .section-desc { color: rgba(255,255,255,.65); }
+
+    .aval-score {
+      display: flex; align-items: center; gap: 18px;
+      margin: 32px 0;
+    }
+    .aval-num {
+      font-family: var(--ff-serif);
+      font-size: 5rem;
+      font-weight: 300;
+      line-height: 1;
+      color: var(--gold-l);
+    }
+    .aval-info { display: flex; flex-direction: column; gap: 4px; }
+    .aval-info .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 3px; }
+    .aval-info p { font-size: .8rem; color: rgba(255,255,255,.6); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(8px);
+      transition: background .3s, transform .3s;
+    }
+    .review-card:hover {
+      background: rgba(255,255,255,.12);
+      transform: translateY(-4px);
+    }
+
+    .review-stars { color: var(--gold); font-size: .9rem; margin-bottom: 12px; }
+    .review-text {
+      font-size: .88rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.82);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .review-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--rose-d);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: .82rem; font-weight: 500; color: #fff; }
+    .review-date { font-size: .72rem; color: rgba(255,255,255,.5); }
+
+    /* ── HORÁRIOS ─────────────────────────────────────── */
+    .horarios-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .horario-table {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .hor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--linen);
+      transition: background .2s;
+    }
+    .hor-row:last-child { border-bottom: none; }
+    .hor-row:hover { background: var(--blush); }
+    .hor-row.today { background: rgba(244,184,193,.2); }
+    .hor-day {
+      font-size: .85rem;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .hor-row.today .hor-day { color: var(--rose-d); font-weight: 500; }
+    .hor-time {
+      font-size: .83rem;
+      color: var(--muted);
+    }
+    .badge-open {
+      background: #d4edda;
+      color: #155724;
+      font-size: .68rem;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .badge-closed {
+      background: #f8d7da;
+      color: #721c24;
+      font-size: .68rem;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .mapa-wrap {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .mapa-iframe {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      height: 280px;
+    }
+    .mapa-iframe iframe {
+      width: 100%; height: 100%; border: none;
+    }
+    .mapa-info {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .mapa-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: .85rem; color: var(--muted); line-height: 1.5;
+    }
+    .mapa-row strong { color: var(--choco); }
+    .mapa-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── CONTATO ──────────────────────────────────────── */
+    .contato-bg {
+      background: linear-gradient(135deg, var(--blush) 0%, var(--linen) 100%);
+    }
+    .contato-inner {
+      max-width: 680px; margin: 0 auto; text-align: center;
+    }
+    .contato-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+      margin: 44px 0;
+    }
+    .contato-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 14px;
+      transition: transform .3s;
+    }
+    .contato-card:hover { transform: translateY(-6px); }
+    .contato-card-icon { font-size: 2.2rem; }
+    .contato-card h3 {
+      font-family: var(--ff-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--choco);
+    }
+    .contato-card p {
+      font-size: .82rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .contato-card .btn-outline { width: 100%; text-align: center; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    .footer {
+      background: var(--choco);
+      color: rgba(255,255,255,.7);
+      padding: 48px 5% 32px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--ff-serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .footer-sub {
+      font-size: .7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 28px;
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 28px;
+      list-style: none; flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .footer-links a {
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--rose); }
+    .footer-copy {
+      font-size: .72rem;
+      color: rgba(255,255,255,.3);
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    /* ── WHATSAPP FLOAT ───────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      width: 60px; height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 32px rgba(37,211,102,.45);
+      transition: transform .3s, box-shadow .3s;
+      animation: waPulse 2.5s ease infinite;
+    }
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 12px 40px rgba(37,211,102,.55);
+      animation: none;
+    }
+    .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 8px 32px rgba(37,211,102,.45); }
+      50%      { box-shadow: 0 8px 32px rgba(37,211,102,.45), 0 0 0 12px rgba(37,211,102,.12); }
+    }
+
+    /* ── SCROLL REVEAL ────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── KEYFRAMES ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 992px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 130px 6% 40px; text-align: center; align-items: center; }
+      .hero-btns { justify-content: center; }
+      .hero-stars { justify-content: center; }
+      .hero-right { padding: 20px 6% 70px; }
+      .hero-img-wrap { width: min(340px, 80%); }
+      .hero-pill-1 { left: -2%; }
+      .hero-pill-2 { right: -2%; }
+
+      .sobre { grid-template-columns: 1fr; gap: 50px; }
+      .sobre-img { max-width: 380px; margin: 0 auto; }
+
+      .horarios-wrap { grid-template-columns: 1fr; gap: 40px; }
+
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .gal-item:nth-child(1) { grid-column: span 2; }
+      .gal-item:nth-child(5) { grid-column: span 2; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 72px 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; }
+      .sobre-features { grid-template-columns: 1fr; }
+      .contato-cards { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .hero-pill { transform: scale(.85); }
+    }
+
+    @media (max-width: 440px) {
+      .galeria-grid { grid-template-columns: 1fr; }
+      .gal-item:nth-child(1),
+      .gal-item:nth-child(5) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CONFEITOS CANVAS -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    Tati Diniz
+    <span>Confeitaria</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="https://wa.me/5541991934544" target="_blank" class="nav-cta">Pedir Agora</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#sobre" class="mm-link">Sobre</a>
+  <a href="#catalogo" class="mm-link">Catálogo</a>
+  <a href="#galeria" class="mm-link">Galeria</a>
+  <a href="#avaliacoes" class="mm-link">Avaliações</a>
+  <a href="#horarios" class="mm-link">Horários</a>
+  <a href="https://wa.me/5541991934544" target="_blank" class="mm-link" style="color:var(--rose-d)">Pedir Agora ✦</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+
+  <!-- SVG deco elementos flutuantes -->
+  <svg class="svg-deco" style="top:12%;left:4%;opacity:.35;" width="60" height="60" viewBox="0 0 60 60">
+    <circle cx="30" cy="30" r="3" fill="#f4b8c1"/>
+    <circle cx="10" cy="10" r="2" fill="#c9a96e"/>
+    <circle cx="50" cy="50" r="2.5" fill="#f4b8c1"/>
+    <circle cx="50" cy="10" r="1.5" fill="#e8899a"/>
+    <circle cx="10" cy="50" r="2" fill="#c9a96e"/>
+  </svg>
+  <svg class="svg-deco" style="bottom:20%;right:3%;opacity:.25;" width="80" height="80" viewBox="0 0 80 80">
+    <path d="M40 10 L44 30 L65 30 L49 43 L55 63 L40 51 L25 63 L31 43 L15 30 L36 30 Z" fill="none" stroke="#c9a96e" stroke-width="1.5"/>
+  </svg>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      ✦ Confeitaria Artesanal ✦
+    </div>
+    <h1 class="hero-title">
+      Tati Diniz<br><em>Confeitaria</em>
+    </h1>
+    <p class="hero-sub">Doces momentos feitos com amor</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver catálogo</a>
+      <a href="https://wa.me/5541991934544" target="_blank" class="btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Fazer pedido
+      </a>
+    </div>
+    <div class="hero-stars">
+      <div class="star-row">★★★★★</div>
+      <p><strong>4.9</strong> estrelas · Clientes satisfeitos</p>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img
+        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=640&q=80"
+        alt="Bolo artesanal Tati Diniz Confeitaria"
+        loading="eager"
+      />
+
+      <div class="hero-pill hero-pill-1">
+        <div class="hero-pill-icon">🎂</div>
+        <div class="hero-pill-text">
+          <strong>Bolos Artesanais</strong>
+          Personalizados com amor
+        </div>
+      </div>
+      <div class="hero-pill hero-pill-2">
+        <div class="hero-pill-icon">✨</div>
+        <div class="hero-pill-text">
+          <strong>⭐ 4.9</strong>
+          Avaliação dos clientes
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOBRE -->
+<section class="section" id="sobre">
+  <div class="sobre">
+    <div class="sobre-img reveal">
+      <img
+        src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&q=80"
+        alt="Confeitaria artesanal"
+      />
+      <div class="sobre-badge">
+        <span class="num">4.9</span>
+        <span class="txt">estrelas</span>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <p class="section-label">Nossa história</p>
+      <h2 class="section-title">Feito com <em>carinho</em><br>do início ao fim</h2>
+      <p class="section-desc">
+        Transformamos ingredientes em momentos especiais. Bolos, doces e salgados
+        feitos com carinho para deixar seus dias mais doces. Cada peça é uma obra
+        de arte pensada com dedicação para celebrar os momentos que mais importam.
+      </p>
+      <div class="sobre-features">
+        <div class="sobre-feat">
+          <div class="sobre-feat-icon">🎂</div>
+          <div class="sobre-feat-txt">
+            <strong>Bolos Personalizados</strong>
+            Cada bolo único, criado para sua festa
+          </div>
+        </div>
+        <div class="sobre-feat">
+          <div class="sobre-feat-icon">🍬</div>
+          <div class="sobre-feat-txt">
+            <strong>Doces Artesanais</strong>
+            Brigadeiros e doces finos irresistíveis
+          </div>
+        </div>
+        <div class="sobre-feat">
+          <div class="sobre-feat-icon">🥐</div>
+          <div class="sobre-feat-txt">
+            <strong>Salgados & Kits</strong>
+            Kits completos para festas e eventos
+          </div>
+        </div>
+        <div class="sobre-feat">
+          <div class="sobre-feat-icon">📦</div>
+          <div class="sobre-feat-txt">
+            <strong>Encomendas</strong>
+            Pedidos via WhatsApp com facilidade
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CATÁLOGO -->
+<section class="section catalogo-bg" id="catalogo">
+  <div class="catalogo-head reveal">
+    <p class="section-label">O que oferecemos</p>
+    <h2 class="section-title">Nosso <em>Catálogo</em></h2>
+    <p class="section-desc" style="margin:0 auto;">
+      Escolha entre nossas especialidades e faça seu pedido direto pelo WhatsApp.
+    </p>
+  </div>
+  <div class="tabs reveal">
+    <button class="tab-btn active" data-cat="bolos">🎂 Bolos</button>
+    <button class="tab-btn" data-cat="doces">🍬 Doces</button>
+    <button class="tab-btn" data-cat="salgados">🥐 Salgados</button>
+  </div>
+  <div class="cat-grid" id="cat-grid">
+
+    <!-- BOLOS -->
+    <div class="cat-card active" data-cat="bolos">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=500&q=80" alt="Bolo Personalizado" loading="lazy"/>
+        <span class="cat-card-tag">Bolos</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Bolo Personalizado</h3>
+        <p>Criado exclusivamente para seu evento. Escolha tema, cores e sabor. Feito com amor e atenção a cada detalhe.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20um%20Bolo%20Personalizado!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card active" data-cat="bolos">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?w=500&q=80" alt="Bolo de Aniversário" loading="lazy"/>
+        <span class="cat-card-tag">Bolos</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Bolo de Aniversário</h3>
+        <p>Celebre com estilo! Bolos decorados para tornar sua festa inesquecível, com recheios irresistíveis.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20um%20Bolo%20de%20Aniversário!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card active" data-cat="bolos">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Bolo Decorado" loading="lazy"/>
+        <span class="cat-card-tag">Bolos</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Bolo Decorado</h3>
+        <p>Arte e sabor em cada camada. Bolos com decoração temática, floral ou minimalista para qualquer ocasião.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20um%20Bolo%20Decorado!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- DOCES -->
+    <div class="cat-card" data-cat="doces">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1582845512747-e42001c95638?w=500&q=80" alt="Brigadeiros" loading="lazy"/>
+        <span class="cat-card-tag">Doces</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Brigadeiros Gourmet</h3>
+        <p>Brigadeiros artesanais em sabores tradicionais e especiais. Perfeitos para festas, presentear ou comer a qualquer hora.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20Brigadeiros!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card" data-cat="doces">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=500&q=80" alt="Doces Finos" loading="lazy"/>
+        <span class="cat-card-tag">Doces</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Doces Finos</h3>
+        <p>Coleção especial de doces refinados para mesas de festa e eventos sofisticados. Apresentação impecável.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20Doces%20Finos!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card" data-cat="doces">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?w=500&q=80" alt="Sobremesas" loading="lazy"/>
+        <span class="cat-card-tag">Doces</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Sobremesas Especiais</h3>
+        <p>Cheesecakes, mousses e pavês que encantam pelo sabor e pela apresentação. Perfeitas para qualquer ocasião.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20Sobremesas!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- SALGADOS -->
+    <div class="cat-card" data-cat="salgados">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&q=80" alt="Salgados para Festas" loading="lazy"/>
+        <span class="cat-card-tag">Salgados</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Salgados para Festas</h3>
+        <p>Coxinhas, enroladinhos, quiches e mais. Salgados finos e fritos feitos no dia para garantir o melhor sabor.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20Salgados%20para%20festa!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card" data-cat="salgados">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?w=500&q=80" alt="Kits" loading="lazy"/>
+        <span class="cat-card-tag">Salgados</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Kits Completos</h3>
+        <p>Kits personalizados com doces e salgados para festas, chás de bebê, bodas e eventos corporativos.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20um%20Kit%20Completo!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="cat-card" data-cat="salgados">
+      <div class="cat-card-img">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Mesa de Frios" loading="lazy"/>
+        <span class="cat-card-tag">Salgados</span>
+      </div>
+      <div class="cat-card-body">
+        <h3>Mesa de Frios & Petiscos</h3>
+        <p>Mesas de frios, bruschetas e petiscos gourmet para recepções, happy hours e eventos íntimos.</p>
+        <a href="https://wa.me/5541991934544?text=Olá!%20Quero%20encomendar%20Mesa%20de%20Frios!" target="_blank" class="btn-pedido">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALERIA -->
+<section class="section" id="galeria">
+  <div style="text-align:center; margin-bottom:52px;" class="reveal">
+    <p class="section-label">Nosso trabalho</p>
+    <h2 class="section-title">Uma pitada de <em>arte</em></h2>
+  </div>
+  <div class="galeria-grid reveal">
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700&q=80" alt="Bolo decorado especial" loading="lazy"/>
+      <div class="gal-overlay"><span>Bolo Especial</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1551404973-761c83cd8339?w=400&q=80" alt="Cupcakes" loading="lazy"/>
+      <div class="gal-overlay"><span>Cupcakes</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1488477304112-4944851de03d?w=400&q=80" alt="Sobremesas" loading="lazy"/>
+      <div class="gal-overlay"><span>Sobremesas</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=400&q=80" alt="Doces finos" loading="lazy"/>
+      <div class="gal-overlay"><span>Doces Finos</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?w=700&q=80" alt="Mesa de festa" loading="lazy"/>
+      <div class="gal-overlay"><span>Mesa de Festa</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=400&q=80" alt="Bolo de casamento" loading="lazy"/>
+      <div class="gal-overlay"><span>Bolo de Casamento</span></div>
+    </div>
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Decoração floral" loading="lazy"/>
+      <div class="gal-overlay"><span>Decoração Floral</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<section class="section aval-bg" id="avaliacoes">
+  <div style="display:grid; grid-template-columns:1fr 2fr; gap:80px; align-items:start;">
+    <div class="reveal">
+      <p class="section-label">Clientes felizes</p>
+      <h2 class="section-title">O que dizem <em>sobre nós</em></h2>
+      <div class="aval-score">
+        <div class="aval-num">4.9</div>
+        <div class="aval-info">
+          <div class="stars">★★★★★</div>
+          <p>Avaliação média</p>
+          <p>Baseada em avaliações reais</p>
+        </div>
+      </div>
+      <a href="https://wa.me/5541991934544" target="_blank" class="btn-whatsapp" style="width:fit-content;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Fazer meu pedido
+      </a>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"O bolo de aniversário da minha filha ficou perfeito! A decoração superou todas as expectativas e o sabor então... todo mundo elogiou muito!"</p>
+        <div class="review-author">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-name">Ana Paula S.</div>
+            <div class="review-date">há 2 semanas</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Encomendei os brigadeiros para o chá de bebê e foram um sucesso! Apresentação linda e sabor incrível. Com certeza vou pedir mais vezes."</p>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Carla M.</div>
+            <div class="review-date">há 1 mês</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Tati é incrível! Bolo de casamento simplesmente de tirar o fôlego. Atendimento super atencioso e entrega no prazo. Recomendo demais!"</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Fernanda R.</div>
+            <div class="review-date">há 3 semanas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HORÁRIOS E LOCALIZAÇÃO -->
+<section class="section" id="horarios">
+  <div class="horarios-wrap">
+    <div class="reveal">
+      <p class="section-label">Quando nos encontrar</p>
+      <h2 class="section-title">Horários de <em>funcionamento</em></h2>
+      <p class="section-desc" style="margin-bottom:32px;">
+        Estamos aqui para atender você! Confira nossos horários e venha nos visitar.
+      </p>
+      <div class="horario-table">
+        <div class="hor-row" id="seg"><span class="hor-day">Segunda-feira</span><span class="hor-time"><span class="badge-closed">Fechado</span></span></div>
+        <div class="hor-row" id="ter"><span class="hor-day">Terça-feira</span><span class="hor-time">08:00 – 17:00</span></div>
+        <div class="hor-row" id="qua"><span class="hor-day">Quarta-feira</span><span class="hor-time">09:00 – 17:00</span></div>
+        <div class="hor-row" id="qui"><span class="hor-day">Quinta-feira</span><span class="hor-time">08:00 – 17:00</span></div>
+        <div class="hor-row" id="sex"><span class="hor-day">Sexta-feira</span><span class="hor-time">08:00 – 17:00</span></div>
+        <div class="hor-row" id="sab"><span class="hor-day">Sábado</span><span class="hor-time">08:00 – 17:00</span></div>
+        <div class="hor-row" id="dom"><span class="hor-day">Domingo</span><span class="hor-time">08:00 – 12:00</span></div>
+      </div>
+    </div>
+    <div class="mapa-wrap reveal">
+      <p class="section-label">Como chegar</p>
+      <h2 class="section-title" style="margin-bottom:20px;">Nossa <em>localização</em></h2>
+      <div class="mapa-iframe">
+        <iframe
+          src="https://maps.google.com/maps?q=Estr.+Ver.+Domingos+Benvenuto+Moletta+83+São+José+dos+Pinhais&output=embed&z=15"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Tati Diniz Confeitaria">
+        </iframe>
+      </div>
+      <div class="mapa-info">
+        <div class="mapa-row">
+          <span class="mapa-icon">📍</span>
+          <div>
+            <strong>Endereço</strong><br>
+            Estr. Ver. Domingos Benvenuto Moletta, 83<br>
+            Campo Largo da Roseira, São José dos Pinhais – PR<br>
+            CEP: 83006-970
+          </div>
+        </div>
+        <div class="mapa-row">
+          <span class="mapa-icon">📱</span>
+          <div>
+            <strong>WhatsApp</strong><br>
+            <a href="https://wa.me/5541991934544" target="_blank" style="color:var(--rose-d);">(41) 99193-4544</a>
+          </div>
+        </div>
+        <div class="mapa-row">
+          <span class="mapa-icon">📸</span>
+          <div>
+            <strong>Instagram</strong><br>
+            <a href="https://www.instagram.com/tatidiniz_confeitaria" target="_blank" style="color:var(--rose-d);">@tatidiniz_confeitaria</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTATO -->
+<section class="section contato-bg" id="contato">
+  <div class="contato-inner reveal">
+    <p class="section-label">Fale conosco</p>
+    <h2 class="section-title">Pronto para <em>encomendar?</em></h2>
+    <p class="section-desc" style="margin: 0 auto;">
+      Entre em contato pelo WhatsApp ou nos siga no Instagram para ver mais criações e novidades.
+    </p>
+    <div class="contato-cards">
+      <div class="contato-card">
+        <div class="contato-card-icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p>(41) 99193-4544<br>Pedidos, orçamentos e dúvidas</p>
+        <a href="https://wa.me/5541991934544?text=Olá%20Tati!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" class="btn-whatsapp" style="width:100%;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chamar no WhatsApp
+        </a>
+      </div>
+      <div class="contato-card">
+        <div class="contato-card-icon">📸</div>
+        <h3>Instagram</h3>
+        <p>@tatidiniz_confeitaria<br>Veja nossas criações e novidades</p>
+        <a href="https://www.instagram.com/tatidiniz_confeitaria" target="_blank" class="btn-outline" style="display:flex;align-items:center;justify-content:center;gap:8px;">
+          Ver Instagram ✦
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Tati Diniz Confeitaria</div>
+  <div class="footer-sub">Doces momentos feitos com amor</div>
+  <ul class="footer-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#avaliacoes">Avaliações</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="https://wa.me/5541991934544" target="_blank">Pedidos</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Tati Diniz Confeitaria · São José dos Pinhais, Paraná · Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/5541991934544?text=Olá%20Tati!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido." target="_blank" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  /* ── NAV SCROLL ────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── HAMBURGER ─────────────────────────────────────── */
+  const ham = document.getElementById('hamburger');
+  const mob = document.getElementById('mobile-menu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mm-link').forEach(l => {
+    l.addEventListener('click', () => {
+      ham.classList.remove('open');
+      mob.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── TABS CATÁLOGO ─────────────────────────────────── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      document.querySelectorAll('.cat-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.cat === cat);
+      });
+    });
+  });
+
+  /* ── SCROLL REVEAL ─────────────────────────────────── */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ── HORÁRIO HOJE ──────────────────────────────────── */
+  const dayMap = [
+    { id: 'dom', open: true,  hours: '08:00 – 12:00' },
+    { id: 'seg', open: false, hours: 'Fechado'        },
+    { id: 'ter', open: true,  hours: '08:00 – 17:00' },
+    { id: 'qua', open: true,  hours: '09:00 – 17:00' },
+    { id: 'qui', open: true,  hours: '08:00 – 17:00' },
+    { id: 'sex', open: true,  hours: '08:00 – 17:00' },
+    { id: 'sab', open: true,  hours: '08:00 – 17:00' },
+  ];
+  const today = new Date().getDay(); // 0=domingo
+  const todayEntry = dayMap[today];
+  const todayRow = document.getElementById(todayEntry.id);
+  if (todayRow) {
+    todayRow.classList.add('today');
+    const timeEl = todayRow.querySelector('.hor-time');
+    if (todayEntry.open) {
+      timeEl.innerHTML = `${todayEntry.hours} <span class="badge-open">Aberto hoje</span>`;
+    } else {
+      timeEl.innerHTML = `<span class="badge-closed">Fechado hoje</span>`;
+    }
+  }
+
+  /* ── CONFEITOS CANVAS ──────────────────────────────── */
+  (function () {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width  = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = ['#f4b8c1','#e8899a','#c9a96e','#e2c99b','#fde8ec','#d4a5a5'];
+    const shapes = ['circle','rect','dot'];
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init) {
+        this.x  = Math.random() * w;
+        this.y  = init ? Math.random() * h : -12;
+        this.r  = 2 + Math.random() * 4;
+        this.vx = (Math.random() - .5) * .4;
+        this.vy = .35 + Math.random() * .55;
+        this.alpha = .25 + Math.random() * .35;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.shape = shapes[Math.floor(Math.random() * shapes.length)];
+        this.spin  = (Math.random() - .5) * .04;
+        this.angle = Math.random() * Math.PI * 2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.angle += this.spin;
+        if (this.y > h + 12) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+        if (this.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.r, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (this.shape === 'rect') {
+          ctx.fillRect(-this.r, -this.r * .5, this.r * 2, this.r);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.r * .6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+  /* ── SMOOTH ANCHOR ─────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── STAGGER CARDS ─────────────────────────────────── */
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.style.opacity = '1', i * 80);
+        cardObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: .08 });
+  document.querySelectorAll('.cat-card, .review-card').forEach(c => {
+    c.style.transition += ', opacity .5s';
+    cardObs.observe(c);
+  });
+
+  /* ── AVALIAÇÕES LAYOUT RESPONSIVO ──────────────────── */
+  function adjustAvalLayout() {
+    const aval = document.querySelector('#avaliacoes > div');
+    if (!aval) return;
+    if (window.innerWidth < 840) {
+      aval.style.gridTemplateColumns = '1fr';
+    } else {
+      aval.style.gridTemplateColumns = '1fr 2fr';
+    }
+  }
+  adjustAvalLayout();
+  window.addEventListener('resize', adjustAvalLayout);
+</script>
+
+</body>
+</html>
